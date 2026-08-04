@@ -1,0 +1,460 @@
+/* ==========================================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght=300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #0a1128;      /* Azul oscuro profundo premium */
+    --bg-light: #101f42;     /* Azul intermedio para contrastes de fondo */
+    --accent: #a5f3fc;       /* Celeste hielo brillante para resaltados */
+    --text-light: #f8fafc;   /* Texto principal claro */
+    --text-muted: #94a3b8;   /* Texto secundario suavizado */
+    --card-bg: #1e293b;      /* Fondo de tarjetas */
+    --whatsapp-color: #25D366;
+    --transition: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-light);
+    background-color: var(--bg-dark);
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. NAVEGACIÓN
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+    animation: fadeInDown 1s var(--transition);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    color: var(--text-light);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    margin-left: 2rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efecto de línea expansible celeste hielo */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+}
+
+.nav-link-btn {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    transition: all 0.4s var(--transition);
+}
+
+.nav-link-btn:hover {
+    background-color: var(--accent);
+    color: var(--bg-dark);
+}
+
+/* ==========================================================================
+   3. SECCIÓN HERO (PRINCIPAL)
+   ========================================================================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10rem 5% 4rem 5%; 
+    background-color: var(--bg-dark);
+    position: relative;
+    text-align: center; 
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px; 
+    margin-bottom: 3.5rem;
+    animation: fadeInDown 1.2s var(--transition) both;
+}
+
+.tagline {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    color: var(--accent);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.hero-title {
+    font-size: 4rem; 
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+}
+
+/* Contorno en Celeste Hielo */
+.highlight {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+    position: relative;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto; 
+}
+
+/* Contenedor de la foto panorámica de la sala */
+.hero-image-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px; 
+    height: 55vh; 
+    animation: fadeInUp 1.5s var(--transition) both;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    animation: float 6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   4. GALERÍA / PRODUCTOS (2 TARJETAS AUTOCENTRADAS)
+   ========================================================================== */
+.gallery-section {
+    padding: 8rem 5%;
+    background-color: var(--bg-light);
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+    color: var(--text-light);
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 4rem;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 450px)); 
+    justify-content: center; 
+    gap: 3rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.4s var(--transition), box-shadow 0.4s var(--transition);
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--transition);
+}
+
+.card-info {
+    padding: 2rem 1.5rem;
+    text-align: left;
+    background: var(--card-bg);
+    position: relative;
+    z-index: 2;
+}
+
+.card-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent); 
+}
+
+.card-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Efectos al pasar el cursor */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(165, 243, 252, 0.1); 
+}
+
+.card:hover .card-img-wrapper img {
+    transform: scale(1.08);
+}
+
+/* ==========================================================================
+   5. SECCIÓN CONTACTO Y BOTÓN DE WHATSAPP INTERNO
+   ========================================================================== */
+.cta-section {
+    padding: 8rem 5% 10rem 5%;
+    background-color: var(--bg-dark);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.cta-card {
+    max-width: 700px;
+}
+
+.cta-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.cta-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.highlight-text {
+    color: var(--accent) !important;
+    font-weight: 600;
+    margin-bottom: 2.5rem !important;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--whatsapp-color);
+    color: #fff;
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 50px;
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.btn-whatsapp i {
+    margin-right: 10px;
+    font-size: 1.3rem;
+}
+
+.btn-whatsapp:hover {
+    transform: scale(1.05);
+    background-color: #20ba56;
+}
+
+/* ==========================================================================
+   6. BOTÓN FLOTANTE INTERACTIVO DE WHATSAPP
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--whatsapp-color);
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    animation: pulseFloat 2s infinite;
+}
+
+.whatsapp-float i {
+    margin: 0;
+}
+
+.whatsapp-float:hover {
+    background-color: #1ebe57;
+    transform: scale(1.1);
+    color: #FFF;
+}
+
+/* ==========================================================================
+   7. FOOTER Y KEYFRAMES
+   ========================================================================== */
+footer {
+    background-color: #030712;
+    color: #4b5563;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); } 
+    100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@keyframes pulseFloat {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   8. DISEÑO RESPONSIVO MÓVIL
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        position: relative; 
+        flex-direction: column; 
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem; 
+        padding: 2.5rem 5% 1.5rem 5%;
+        width: 100%;
+    }
+
+    .logo {
+        font-size: 1.6rem; 
+        text-align: center;
+        width: 100%;
+        letter-spacing: 3px;
+    }
+
+    nav {
+        flex-direction: row; 
+        flex-wrap: wrap;     
+        width: 100%;
+        align-items: center;
+        justify-content: center; 
+        gap: 1.5rem; 
+    }
+
+    nav a {
+        margin-left: 0; 
+        font-size: 0.9rem; 
+    }
+
+    .nav-link-btn {
+        padding: 0.5rem 1.2rem; 
+        width: auto; 
+    }
+
+    .hero {
+        padding-top: 2rem;
+        padding-bottom: 4rem;
+    }
+
+    .hero-content {
+        margin-bottom: 2.5rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-image-container {
+        height: 35vh; 
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 25px;
+    }
+}

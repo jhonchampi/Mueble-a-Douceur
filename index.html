@@ -1,12 +1,90 @@
 <!DOCTYPE html>
-<html lang='es'>
+<html lang="es">
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>muebleria duoceur</title>
-    <link rel='stylesheet' href='main.css'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUEBLERIA DOUCEUR - Muebles de Autor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos para diseño -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <h1>muebleria douceur</h1>
+
+    <!-- Encabezado / Navegación -->
+    <header class="navbar">
+        <div class="logo">MUEBLERIA DOUCEUR</div>
+        <nav>
+            <a href="#inicio" class="nav-link">Inicio</a>
+            <a href="#galeria" class="nav-link">Colección</a>
+            <a href="#contacto" class="nav-link-btn">Contactar</a>
+        </nav>
+    </header>
+
+    <!-- Sección Hero (La espectacular sala con vista de selva desde el ventanal) -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="tagline">Diseño de Autor</span>
+            <h1 class="hero-title">Espacios con <br><span class="highlight">Personalidad</span></h1>
+            <p class="hero-subtitle">Muebles minimalistas y de autor creados para durar toda la vida. Transforma tu hogar hoy.</p>
+        </div>
+        <!-- Imagen Panorámica: Sofás minimalistas, mesa central y selva exuberante tras el ventanal -->
+        <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=1600" alt="Sala minimalista con ventanal a la selva" class="hero-img">
+        </div>
+    </section>
+
+    <!-- Sección Galería de Impacto -->
+    <section id="galeria" class="gallery-section">
+        <h2 class="section-title">Piezas Destacadas</h2>
+        <p class="section-subtitle">Cada mueble cuenta una historia de diseño y confort.</p>
+        
+        <div class="grid-container">
+            <!-- Tarjeta 1: Sofá de Terciopelo Esmeralda -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.pexels.com/photos/3757055/pexels-photo-3757055.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sofá Velvet Lounge">
+                </div>
+                <div class="card-info">
+                    <h3>Sofá Velvet Lounge</h3>
+                    <p>Confort supremo revestido en terciopelo italiano y detalles dorados.</p>
+                </div>
+            </div>
+            <!-- Tarjeta 2: Sofá Escandinavo Minimalista -->
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sofá Nórdico Minimalista">
+                </div>
+                <div class="card-info">
+                    <h3>Sofá Nórdico Minimalista</h3>
+                    <p>Líneas limpias, textil premium gris ceniza y patas de madera maciza.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto / Cierre -->
+    <section id="contacto" class="cta-section">
+        <div class="cta-card">
+            <h2>¿Listo para transformar tu entorno?</h2>
+            <p>No vendemos en serie. Atendemos de forma personalizada para adaptar cada pieza a las medidas y colores de tu espacio.</p>
+            <p class="highlight-text">Haz clic abajo para asesorarte directamente por WhatsApp.</p>
+            
+            <!-- Enlace con tu número de WhatsApp real integrado -->
+            <a href="https://wa.me/+51907372500?text=Hola,%20estoy%20interesado%20en%20el%20catálogo%20de%20muebles%20de%20Mueblería%20Douceur." class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Conversar con un Asesor
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MUEBLERIA DOUCEUR. Diseños Registrados.</p>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/+51907372500?text=Hola,%20estoy%20interesado%20en%20el%20catálogo%20de%20muebles%20de%20Mueblería%20Douceur." class="whatsapp-float" target="_blank" aria-label="Chat en WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
 </body>
 </html>
